@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Games for Two — Mastermind</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Playfair+Display:wght@600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="bg-gradient"></div>
+
+  <header class="site-header">
+    <h1>Games for Two</h1>
+    <p class="tagline">Mastermind — play together, miles apart</p>
+  </header>
+
+  <main id="app">
+    <section id="lobby" class="panel">
+      <h2>Start a game</h2>
+      <p class="intro">Set a secret 4-color code. Your partner guesses it in up to 10 tries. Roles swap each round.</p>
+      <label class="field">
+        <span>Your name</span>
+        <input type="text" id="player-name" placeholder="e.g. Alex" maxlength="20" autocomplete="nickname">
+      </label>
+      <div class="lobby-actions">
+        <button id="create-room-btn" class="btn btn-primary">Create Room</button>
+        <div class="join-row">
+          <input type="text" id="room-code-input" placeholder="Room code" maxlength="6" autocomplete="off">
+          <button id="join-room-btn" class="btn btn-secondary">Join</button>
+        </div>
+      </div>
+      <p id="lobby-error" class="error hidden"></p>
+    </section>
+
+    <section id="waiting" class="panel hidden">
+      <h2>Waiting for partner</h2>
+      <div class="room-code-display">
+        <span class="label">Room code</span>
+        <code id="display-room-code"></code>
+        <button id="copy-code-btn" class="btn btn-ghost">Copy</button>
+      </div>
+      <div id="waiting-players" class="player-list"></div>
+    </section>
+
+    <section id="game" class="panel hidden">
+      <div id="game-topbar" class="game-topbar"></div>
+
+      <div class="game-layout">
+        <div class="game-main">
+          <div id="phase-setting" class="phase-panel hidden">
+            <h3>Round <span id="round-num-setting">1</span> — Set secret code</h3>
+            <div class="picker-horizontal">
+              <div id="code-picker" class="picker-horizontal-inner"></div>
+              <button id="confirm-code-btn" class="btn btn-primary" disabled>Lock in</button>
+            </div>
+          </div>
+
+          <div id="phase-waiting-code" class="phase-panel hidden">
+            <div class="waiting-spinner"></div>
+            <p>Partner is choosing their secret code…</p>
+          </div>
+
+          <div id="phase-guessing" class="phase-panel hidden">
+            <div id="guess-history" class="guess-history"></div>
+
+            <div id="current-guess-row" class="picker-horizontal hidden">
+              <div id="guess-picker" class="picker-horizontal-inner"></div>
+              <button id="submit-guess-btn" class="btn btn-primary" disabled>Submit</button>
+            </div>
+
+            <div id="feedback-panel" class="feedback-panel hidden">
+              <p class="panel-label">Mark this guess — red left, white right of colors</p>
+              <div class="guess-row feedback-mark-row">
+                <div id="red-feedback-slots" class="feedback-side feedback-left"></div>
+                <div id="pending-guess" class="pegs"></div>
+                <div id="white-feedback-slots" class="feedback-side feedback-right"></div>
+              </div>
+              <button id="submit-feedback-btn" class="btn btn-primary">Submit feedback</button>
+            </div>
+
+            <div id="waiting-feedback" class="waiting-feedback hidden">
+              <div class="waiting-spinner"></div>
+              <p>Waiting for feedback…</p>
+            </div>
+          </div>
+
+          <div id="phase-round-end" class="phase-panel hidden">
+            <h3 id="round-result-title"></h3>
+            <p id="round-result-detail"></p>
+            <div id="revealed-code" class="peg-row revealed"></div>
+            <button id="next-round-btn" class="btn btn-primary">Next round</button>
+          </div>
+        </div>
+
+        <aside id="sidebar" class="sidebar">
+          <div id="sidebar-secret" class="sidebar-block hidden">
+            <h4>Your code</h4>
+            <div id="secret-code-pegs" class="pegs"></div>
+          </div>
+
+          <div id="sidebar-live" class="sidebar-block hidden">
+            <h4>● Partner live <span class="live-tag">before submit</span></h4>
+            <div id="live-mirror" class="live-mirror">
+              <div id="live-guess-row" class="guess-row"></div>
+              <div id="live-palette" class="color-palette live-palette"></div>
+            </div>
+            <p id="live-status" class="live-status"></p>
+          </div>
+
+          <div id="sidebar-history" class="sidebar-block">
+            <h4>Round history</h4>
+            <ul id="round-history-list" class="round-history-list">
+              <li class="empty-history">No rounds yet</li>
+            </ul>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast hidden"></div>
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

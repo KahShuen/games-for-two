@@ -1,0 +1,14 @@
+{
+  "name": "games-for-two",
+  "version": "1.0.0",
+  "description": "Two-player online games for long-distance play",
+  "main": "server/index.js",
+  "scripts": {
+    "start": "node server/index.js",
+    "dev": "node server/index.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "socket.io": "^4.8.1"
+  }
+}
